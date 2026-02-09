@@ -1,0 +1,251 @@
+{
+  "categories": {
+    "all": { "name": "전체", "icon": "🎨" },
+    "basic": { "name": "기본", "icon": "🌈" },
+    "pastel": { "name": "파스텔", "icon": "🌸" },
+    "nature": { "name": "자연색", "icon": "🌿" },
+    "special": { "name": "특별색", "icon": "✨" },
+    "custom": { "name": "나의 레시피", "icon": "💾" }
+  },
+
+  "recipes": [
+    {
+      "id": "basic-red",
+      "name": "빨강",
+      "category": "basic",
+      "ratios": { "red": 10 },
+      "tip": "기본 빨강입니다."
+    },
+    {
+      "id": "basic-orange",
+      "name": "주황",
+      "category": "basic",
+      "ratios": { "yellow": 6, "red": 4 },
+      "tip": "노랑과 빨강을 섞어요."
+    },
+    {
+      "id": "basic-yellow",
+      "name": "노랑",
+      "category": "basic",
+      "ratios": { "yellow": 10 },
+      "tip": "기본 노랑입니다."
+    },
+    {
+      "id": "basic-green",
+      "name": "초록",
+      "category": "basic",
+      "ratios": { "yellow": 7, "blue": 3 },
+      "tip": "노랑과 파랑을 섞어요."
+    },
+    {
+      "id": "basic-blue",
+      "name": "파랑",
+      "category": "basic",
+      "ratios": { "blue": 10 },
+      "tip": "기본 파랑입니다."
+    },
+    {
+      "id": "basic-purple",
+      "name": "보라",
+      "category": "basic",
+      "ratios": { "blue": 5, "red": 5 },
+      "tip": "파랑과 빨강을 반반 섞어요."
+    },
+    {
+      "id": "basic-white",
+      "name": "흰색",
+      "category": "basic",
+      "ratios": { "white": 10 },
+      "tip": "기본 흰색입니다."
+    },
+    {
+      "id": "basic-black",
+      "name": "검정",
+      "category": "basic",
+      "ratios": { "black": 10 },
+      "tip": "기본 검정입니다."
+    },
+    {
+      "id": "basic-lightgreen",
+      "name": "연두",
+      "category": "basic",
+      "ratios": { "yellow": 8, "blue": 2 },
+      "tip": "노랑을 많이 넣고 파랑을 조금 더해요."
+    },
+    {
+      "id": "basic-teal",
+      "name": "청록",
+      "category": "basic",
+      "ratios": { "blue": 6, "yellow": 4 },
+      "tip": "파랑에 노랑을 섞어요."
+    },
+    {
+      "id": "basic-brown",
+      "name": "갈색",
+      "category": "basic",
+      "ratios": { "red": 3, "yellow": 6, "black": 1 },
+      "tip": "노랑과 빨강에 검정을 살짝!"
+    },
+    {
+      "id": "basic-ochre",
+      "name": "황토색",
+      "category": "basic",
+      "ratios": { "yellow": 10, "red": 3, "black": 1 },
+      "tip": "노랑을 많이 넣고 빨강과 검정을 살짝!"
+    },
+    {
+      "id": "basic-apricot",
+      "name": "살구색",
+      "category": "basic",
+      "ratios": { "white": 8, "yellow": 3, "red": 1 },
+      "tip": "흰색에 노랑과 빨강을 섞어요."
+    },
+    {
+      "id": "basic-pink",
+      "name": "분홍색",
+      "category": "basic",
+      "ratios": { "white": 7, "red": 3 },
+      "tip": "흰색에 빨강을 섞어요."
+    },
+    {
+      "id": "basic-lavender",
+      "name": "연보라",
+      "category": "basic",
+      "ratios": { "white": 6, "blue": 2, "red": 2 },
+      "tip": "흰색에 파랑과 빨강을 조금 섞어요."
+    },
+    {
+      "id": "basic-magenta",
+      "name": "자주",
+      "category": "basic",
+      "ratios": { "red": 7, "blue": 3 },
+      "tip": "빨강에 파랑을 섞어요."
+    },
+    {
+      "id": "pastel-pink",
+      "name": "연분홍",
+      "category": "pastel",
+      "ratios": { "white": 8, "red": 2 },
+      "tip": "흰색을 많이 넣고, 빨강은 조금만 콩알만큼!"
+    },
+    {
+      "id": "pastel-peach",
+      "name": "복숭아",
+      "category": "pastel",
+      "ratios": { "white": 8, "yellow": 1, "red": 1 },
+      "tip": "흰색에 노랑과 빨강을 콩알만!"
+    },
+    {
+      "id": "pastel-lemon",
+      "name": "레몬",
+      "category": "pastel",
+      "ratios": { "white": 7, "yellow": 3 },
+      "tip": "흰색에 노랑을 넉넉히 섞으면 상큼한 레몬색!"
+    },
+    {
+      "id": "pastel-mint",
+      "name": "민트",
+      "category": "pastel",
+      "ratios": { "white": 6, "blue": 2, "yellow": 3 },
+      "tip": "흰색에 파랑과 노랑을 조금씩!"
+    },
+    {
+      "id": "pastel-sky",
+      "name": "하늘",
+      "category": "pastel",
+      "ratios": { "white": 8, "blue": 2 },
+      "tip": "흰색 큰 덩어리에 파랑을 살짝 섞어요."
+    },
+    {
+      "id": "pastel-lavender",
+      "name": "라벤더",
+      "category": "pastel",
+      "ratios": { "white": 7, "blue": 2, "red": 1 },
+      "tip": "흰색에 파랑을 먼저 섞고, 빨강은 아주 조금만!"
+    },
+    {
+      "id": "nature-grass",
+      "name": "풀색",
+      "category": "nature",
+      "ratios": { "yellow": 6, "blue": 3, "black": 1 },
+      "tip": "노랑에 파랑을 섞으면 초록! 검정으로 진하게."
+    },
+    {
+      "id": "nature-forest",
+      "name": "숲속색",
+      "category": "nature",
+      "ratios": { "yellow": 4, "blue": 4, "black": 2 },
+      "tip": "초록에 검정을 섞어 깊은 숲 색을!"
+    },
+    {
+      "id": "nature-brown",
+      "name": "나무색",
+      "category": "nature",
+      "ratios": { "red": 4, "yellow": 3, "blue": 2, "black": 1 },
+      "tip": "주황색을 만들고 파랑과 검정을 조금씩!"
+    },
+    {
+      "id": "nature-earth",
+      "name": "흙색",
+      "category": "nature",
+      "ratios": { "red": 3, "yellow": 3, "blue": 2, "black": 2 },
+      "tip": "갈색에 검정을 더 섞으면 진한 흙색!"
+    },
+    {
+      "id": "nature-olive",
+      "name": "올리브색",
+      "category": "nature",
+      "ratios": { "white": 5, "yellow": 2, "blue": 1, "red": 1, "black": 1 },
+      "tip": "살색 기본에 파랑과 검정을 살짝 섞어요."
+    },
+    {
+      "id": "special-coral",
+      "name": "코랄색",
+      "category": "special",
+      "ratios": { "white": 4, "red": 5, "yellow": 1 },
+      "tip": "빨강에 흰색을 섞고 노랑을 살짝!"
+    },
+    {
+      "id": "special-teal",
+      "name": "옥색",
+      "category": "special",
+      "ratios": { "blue": 5, "yellow": 4, "white": 1 },
+      "tip": "파랑과 노랑을 비슷하게 섞어 바다색을!"
+    },
+    {
+      "id": "special-navy",
+      "name": "남색",
+      "category": "special",
+      "ratios": { "blue": 7, "black": 3 },
+      "tip": "파랑에 검정을 섞으면 깊은 남색!"
+    },
+    {
+      "id": "special-burgundy",
+      "name": "와인색",
+      "category": "special",
+      "ratios": { "red": 6, "blue": 2, "black": 2 },
+      "tip": "빨강에 파랑과 검정을 섞어 고급스럽게!"
+    },
+    {
+      "id": "special-gold",
+      "name": "황금색",
+      "category": "special",
+      "ratios": { "yellow": 7, "red": 2, "black": 1 },
+      "tip": "노랑에 빨강을 넣고 검정으로 깊이를!"
+    },
+    {
+      "id": "special-gray",
+      "name": "회색",
+      "category": "special",
+      "ratios": { "white": 9, "black": 1 },
+      "tip": "흰색에 검정을 조금씩 섞어 원하는 밝기로!"
+    },
+    {
+      "id": "special-darkgray",
+      "name": "진회색",
+      "category": "special",
+      "ratios": { "white": 7, "black": 3 },
+      "tip": "검정에 흰색을 섞어 부드러운 회색을!"
+    }
+  ]
+}

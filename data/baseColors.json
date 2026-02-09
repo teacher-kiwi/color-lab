@@ -1,0 +1,27 @@
+{
+  "red": {
+    "name": "빨강",
+    "cmyk": { "c": 0, "m": 100, "y": 100, "k": 0 },
+    "strength": 1.5
+  },
+  "blue": {
+    "name": "파랑",
+    "cmyk": { "c": 100, "m": 50, "y": 0, "k": 0 },
+    "strength": 1.5
+  },
+  "yellow": {
+    "name": "노랑",
+    "cmyk": { "c": 0, "m": 0, "y": 100, "k": 0 },
+    "strength": 1.0
+  },
+  "white": {
+    "name": "흰색",
+    "cmyk": { "c": 0, "m": 0, "y": 0, "k": 0 },
+    "strength": 0.8
+  },
+  "black": {
+    "name": "검정",
+    "cmyk": { "c": 0, "m": 0, "y": 0, "k": 100 },
+    "strength": 5.0
+  }
+}

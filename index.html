@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="색깔 연구소 - 초등학생을 위한 클레이 색상 혼합 시뮬레이터"
+    />
+    <title>색깔 연구소 🎨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- 헤더 -->
+      <header class="header">
+        <h1 class="logo">🎨 색깔 연구소</h1>
+        <p class="subtitle">물감이나 클레이를 섞으면 어떤 색이 나올까요?</p>
+      </header>
+
+      <!-- 탭 네비게이션 -->
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="recipes" id="tab-recipes">
+          📖 추천 레시피 보기
+        </button>
+        <button class="tab-btn" data-tab="mixer" id="tab-mixer">
+          🧪 내 맘대로 섞기
+        </button>
+      </nav>
+
+      <!-- 메인 콘텐츠 -->
+      <main class="main-content">
+        <!-- 레시피 북 섹션 -->
+        <section class="tab-panel active" id="panel-recipes">
+          <div class="recipe-section">
+            <!-- 카테고리 필터 -->
+            <div class="category-filter" id="category-filter">
+              <!-- JS로 렌더링 -->
+            </div>
+
+            <!-- 색상 그리드 -->
+            <div class="color-grid" id="color-grid">
+              <!-- JS로 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 레시피 상세 패널 -->
+          <div class="recipe-detail" id="recipe-detail">
+            <div class="detail-placeholder">
+              <span class="placeholder-icon">👆</span>
+              <p>위에서 색상을 선택해보세요!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 혼합 실험실 섹션 -->
+        <section class="tab-panel" id="panel-mixer">
+          <div class="mixer-section">
+            <!-- 슬라이더 컨트롤 -->
+            <div class="slider-controls">
+              <div class="slider-group" data-color="red">
+                <label class="slider-label">
+                  <span class="color-dot red"></span>
+                  빨강
+                </label>
+                <div class="slider-column">
+                  <span class="slider-value" id="value-red"></span>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      value="0"
+                      class="color-slider"
+                      id="slider-red"
+                    />
+                    <span class="slider-thumb-value" id="thumb-red">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-group" data-color="blue">
+                <label class="slider-label">
+                  <span class="color-dot blue"></span>
+                  파랑
+                </label>
+                <div class="slider-column">
+                  <span class="slider-value" id="value-blue"></span>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      value="0"
+                      class="color-slider"
+                      id="slider-blue"
+                    />
+                    <span class="slider-thumb-value" id="thumb-blue">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-group" data-color="yellow">
+                <label class="slider-label">
+                  <span class="color-dot yellow"></span>
+                  노랑
+                </label>
+                <div class="slider-column">
+                  <span class="slider-value" id="value-yellow"></span>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      value="0"
+                      class="color-slider"
+                      id="slider-yellow"
+                    />
+                    <span class="slider-thumb-value" id="thumb-yellow">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-group" data-color="white">
+                <label class="slider-label">
+                  <span class="color-dot white"></span>
+                  흰색
+                </label>
+                <div class="slider-column">
+                  <span class="slider-value" id="value-white"></span>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      value="0"
+                      class="color-slider"
+                      id="slider-white"
+                    />
+                    <span class="slider-thumb-value" id="thumb-white">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="slider-group" data-color="black">
+                <label class="slider-label">
+                  <span class="color-dot black"></span>
+                  검정
+                </label>
+                <div class="slider-column">
+                  <span class="slider-value" id="value-black"></span>
+                  <div class="slider-wrapper">
+                    <input
+                      type="range"
+                      min="0"
+                      max="10"
+                      value="0"
+                      class="color-slider"
+                      id="slider-black"
+                    />
+                    <span class="slider-thumb-value" id="thumb-black">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <button class="reset-btn" id="reset-btn">🔄 처음으로</button>
+            </div>
+
+            <!-- 결과 미리보기 -->
+            <div class="result-preview">
+              <div class="plate-container">
+                <div class="plate-shadow"></div>
+                <div class="plate" id="plate">
+                  <div class="clay-ball" id="clay-ball"></div>
+                  <p class="result-hint" id="result-hint">
+                    슬라이더를 움직여보세요!
+                  </p>
+                </div>
+              </div>
+              <p class="clay-amount" id="clay-amount">
+                섞은 양: <span id="total-amount">0</span>
+              </p>
+
+              <!-- 레시피 저장 -->
+              <div class="save-recipe-section">
+                <input
+                  type="text"
+                  id="recipe-name-input"
+                  class="recipe-name-input"
+                  placeholder="색상 이름을 입력하세요."
+                  maxlength="10"
+                />
+                <input
+                  type="text"
+                  id="recipe-tip-input"
+                  class="recipe-tip-input"
+                  placeholder="색상 정보를 입력하세요."
+                  maxlength="30"
+                />
+                <button class="save-recipe-btn" id="save-recipe-btn">
+                  💾 저장하기
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 푸터 -->
+      <footer class="footer">
+        <p>
+          ⚠️ 본 프로그램은 감산 혼합 알고리즘을 사용한 시뮬레이션으로 실제
+          색상과는 다소 차이가 있을 수 있습니다.
+        </p>
+      </footer>
+    </div>
+
+    <script src="js/recipes.js"></script>
+    <script src="js/colorMixer.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

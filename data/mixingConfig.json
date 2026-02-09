@@ -1,0 +1,11 @@
+{
+  "muddinessFactor": 2,
+  "muddinessCap": 15,
+  "whiteBrightenFactor": 0.8,
+  "whiteOffsetFactor": 0.5,
+  "rgbWarmth": {
+    "r": 1.02,
+    "g": 0.98,
+    "b": 0.95
+  }
+}
