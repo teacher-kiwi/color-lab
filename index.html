@@ -7,7 +7,8 @@
       name="description"
       content="색깔 연구소 - 초등학생을 위한 클레이 색상 혼합 시뮬레이터"
     />
-    <title>색깔 연구소 🎨</title>
+    <title>색깔 연구소</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,10 +28,13 @@
       <!-- 탭 네비게이션 -->
       <nav class="tab-nav">
         <button class="tab-btn active" data-tab="recipes" id="tab-recipes">
-          📖 추천 레시피 보기
+          📖 색깔 레시피
         </button>
         <button class="tab-btn" data-tab="mixer" id="tab-mixer">
           🧪 내 맘대로 섞기
+        </button>
+        <button class="tab-btn" data-tab="quiz" id="tab-quiz">
+          🎯 색깔 퀴즈
         </button>
       </nav>
 
@@ -210,6 +214,217 @@
             </div>
           </div>
         </section>
+        <!-- 퀴즈 섹션 -->
+        <section class="tab-panel" id="panel-quiz">
+          <!-- 난이도 선택 -->
+          <div class="quiz-level-buttons">
+            <button class="quiz-level-btn" data-level="level1">
+              <span class="level-icon">🔰</span>
+              <span class="level-name">초급</span>
+              <span class="level-desc">2가지 색으로 만들기</span>
+            </button>
+            <button class="quiz-level-btn" data-level="level2">
+              <span class="level-icon">🎓</span>
+              <span class="level-name">고급</span>
+              <span class="level-desc">3가지 색으로 만들기</span>
+            </button>
+          </div>
+          <p class="quiz-subtitle">
+            목표 색깔과 똑같은 색을 만들어보세요!
+          </p>
+
+          <!-- 퀴즈 게임 -->
+          <div class="quiz-game" id="quiz-game" style="display: none">
+            <div class="quiz-game-header">
+              <button class="quiz-back-btn" id="quiz-back-btn">
+                ← 난이도 선택
+              </button>
+              <span class="quiz-progress" id="quiz-progress">1 / 8</span>
+            </div>
+
+            <!-- 목표 색상 -->
+            <div class="quiz-target-section">
+              <p class="quiz-instruction">다음 색깔을 만들어보세요!</p>
+              <div class="quiz-target-chip" id="quiz-target-chip"></div>
+              <p class="quiz-target-name" id="quiz-target-name"></p>
+              <button class="quiz-hint-btn" id="quiz-hint-btn">💡 힌트 보기</button>
+              <p class="quiz-hint" id="quiz-hint"></p>
+            </div>
+
+            <!-- 퀴즈 믹서 -->
+            <div class="quiz-mixer-section">
+              <div class="slider-controls">
+                <div class="slider-group" data-color="red">
+                  <label class="slider-label">
+                    <span class="color-dot red"></span>
+                    빨강
+                  </label>
+                  <div class="slider-column">
+                    <span class="slider-value" id="quiz-value-red"></span>
+                    <div class="slider-wrapper">
+                      <input
+                        type="range"
+                        min="0"
+                        max="10"
+                        value="0"
+                        class="color-slider"
+                        id="quiz-slider-red"
+                      />
+                      <span class="slider-thumb-value" id="quiz-thumb-red"
+                        >0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slider-group" data-color="blue">
+                  <label class="slider-label">
+                    <span class="color-dot blue"></span>
+                    파랑
+                  </label>
+                  <div class="slider-column">
+                    <span class="slider-value" id="quiz-value-blue"></span>
+                    <div class="slider-wrapper">
+                      <input
+                        type="range"
+                        min="0"
+                        max="10"
+                        value="0"
+                        class="color-slider"
+                        id="quiz-slider-blue"
+                      />
+                      <span class="slider-thumb-value" id="quiz-thumb-blue"
+                        >0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slider-group" data-color="yellow">
+                  <label class="slider-label">
+                    <span class="color-dot yellow"></span>
+                    노랑
+                  </label>
+                  <div class="slider-column">
+                    <span class="slider-value" id="quiz-value-yellow"></span>
+                    <div class="slider-wrapper">
+                      <input
+                        type="range"
+                        min="0"
+                        max="10"
+                        value="0"
+                        class="color-slider"
+                        id="quiz-slider-yellow"
+                      />
+                      <span class="slider-thumb-value" id="quiz-thumb-yellow"
+                        >0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slider-group" data-color="white">
+                  <label class="slider-label">
+                    <span class="color-dot white"></span>
+                    흰색
+                  </label>
+                  <div class="slider-column">
+                    <span class="slider-value" id="quiz-value-white"></span>
+                    <div class="slider-wrapper">
+                      <input
+                        type="range"
+                        min="0"
+                        max="10"
+                        value="0"
+                        class="color-slider"
+                        id="quiz-slider-white"
+                      />
+                      <span class="slider-thumb-value" id="quiz-thumb-white"
+                        >0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slider-group" data-color="black">
+                  <label class="slider-label">
+                    <span class="color-dot black"></span>
+                    검정
+                  </label>
+                  <div class="slider-column">
+                    <span class="slider-value" id="quiz-value-black"></span>
+                    <div class="slider-wrapper">
+                      <input
+                        type="range"
+                        min="0"
+                        max="10"
+                        value="0"
+                        class="color-slider"
+                        id="quiz-slider-black"
+                      />
+                      <span class="slider-thumb-value" id="quiz-thumb-black"
+                        >0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <button class="reset-btn" id="quiz-reset-btn">
+                  🔄 처음으로
+                </button>
+              </div>
+
+              <!-- 결과 미리보기 -->
+              <div class="result-preview">
+                <div class="plate-container">
+                  <div class="plate-shadow"></div>
+                  <div class="plate" id="quiz-plate">
+                    <div class="clay-ball" id="quiz-clay-ball"></div>
+                    <p class="result-hint" id="quiz-result-hint">
+                      슬라이더를 움직여보세요!
+                    </p>
+                  </div>
+                </div>
+                <button class="quiz-submit-btn" id="quiz-submit-btn" disabled>
+                  ✅ 정답 제출하기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 결과 오버레이 -->
+          <div class="quiz-result-overlay" id="quiz-result-overlay">
+            <div class="quiz-result-card">
+              <p class="quiz-score" id="quiz-score"></p>
+              <div class="quiz-comparison">
+                <div class="quiz-comparison-item">
+                  <div
+                    class="quiz-comparison-color"
+                    id="quiz-result-target"
+                  ></div>
+                  <p>목표 색상</p>
+                </div>
+                <div class="quiz-vs">VS</div>
+                <div class="quiz-comparison-item">
+                  <div
+                    class="quiz-comparison-color"
+                    id="quiz-result-mine"
+                  ></div>
+                  <p>내가 만든 색상</p>
+                </div>
+              </div>
+              <p class="quiz-feedback" id="quiz-feedback"></p>
+              <div class="quiz-result-buttons">
+                <button class="quiz-retry-btn" id="quiz-retry-btn">
+                  🔄 다시 풀기
+                </button>
+                <button class="quiz-next-btn" id="quiz-next-btn">
+                  다음 문제 ➡️
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <!-- 푸터 -->
@@ -217,6 +432,9 @@
         <p>
           ⚠️ 본 프로그램은 감산 혼합 알고리즘을 사용한 시뮬레이션으로 실제
           색상과는 다소 차이가 있을 수 있습니다.
+        </p>
+        <p class="copyright">
+          👨‍🏫 Created by <strong>김우일</strong> &nbsp;&nbsp; ✉️ <a href="mailto:kwi07@hanmail.net">kwi07@hanmail.net</a>
         </p>
       </footer>
     </div>

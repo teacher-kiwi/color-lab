@@ -18,6 +18,18 @@
     black: 0,
   };
 
+  // 퀴즈 상태 변수
+  let quizLevel = null;
+  let quizQuestions = [];
+  let currentQuizIndex = 0;
+  let quizSliderValues = {
+    red: 0,
+    blue: 0,
+    yellow: 0,
+    white: 0,
+    black: 0,
+  };
+
   // ========================================
   // 상수
   // ========================================
@@ -64,8 +76,10 @@
     // 탭 네비게이션
     tabRecipes: document.getElementById("tab-recipes"),
     tabMixer: document.getElementById("tab-mixer"),
+    tabQuiz: document.getElementById("tab-quiz"),
     panelRecipes: document.getElementById("panel-recipes"),
     panelMixer: document.getElementById("panel-mixer"),
+    panelQuiz: document.getElementById("panel-quiz"),
 
     // 레시피 섹션
     categoryFilter: document.getElementById("category-filter"),
@@ -101,6 +115,49 @@
     recipeNameInput: document.getElementById("recipe-name-input"),
     recipeTipInput: document.getElementById("recipe-tip-input"),
     saveRecipeBtn: document.getElementById("save-recipe-btn"),
+
+    // 퀴즈 섹션
+    quizLevelButtons: document.querySelector(".quiz-level-buttons"),
+    quizSubtitle: document.querySelector("#panel-quiz .quiz-subtitle"),
+    quizGame: document.getElementById("quiz-game"),
+    quizResultOverlay: document.getElementById("quiz-result-overlay"),
+    quizProgress: document.getElementById("quiz-progress"),
+    quizTargetChip: document.getElementById("quiz-target-chip"),
+    quizTargetName: document.getElementById("quiz-target-name"),
+    quizHint: document.getElementById("quiz-hint"),
+    quizHintBtn: document.getElementById("quiz-hint-btn"),
+    quizBackBtn: document.getElementById("quiz-back-btn"),
+    quizSubmitBtn: document.getElementById("quiz-submit-btn"),
+    quizResetBtn: document.getElementById("quiz-reset-btn"),
+    quizRetryBtn: document.getElementById("quiz-retry-btn"),
+    quizNextBtn: document.getElementById("quiz-next-btn"),
+    quizScore: document.getElementById("quiz-score"),
+    quizFeedback: document.getElementById("quiz-feedback"),
+    quizResultTarget: document.getElementById("quiz-result-target"),
+    quizResultMine: document.getElementById("quiz-result-mine"),
+    quizClayBall: document.getElementById("quiz-clay-ball"),
+    quizResultHint: document.getElementById("quiz-result-hint"),
+    quizSliders: {
+      red: document.getElementById("quiz-slider-red"),
+      blue: document.getElementById("quiz-slider-blue"),
+      yellow: document.getElementById("quiz-slider-yellow"),
+      white: document.getElementById("quiz-slider-white"),
+      black: document.getElementById("quiz-slider-black"),
+    },
+    quizValues: {
+      red: document.getElementById("quiz-value-red"),
+      blue: document.getElementById("quiz-value-blue"),
+      yellow: document.getElementById("quiz-value-yellow"),
+      white: document.getElementById("quiz-value-white"),
+      black: document.getElementById("quiz-value-black"),
+    },
+    quizThumbValues: {
+      red: document.getElementById("quiz-thumb-red"),
+      blue: document.getElementById("quiz-thumb-blue"),
+      yellow: document.getElementById("quiz-thumb-yellow"),
+      white: document.getElementById("quiz-thumb-white"),
+      black: document.getElementById("quiz-thumb-black"),
+    },
   };
 
   // ========================================
@@ -109,6 +166,7 @@
   function initTabs() {
     elements.tabRecipes.addEventListener("click", () => switchTab("recipes"));
     elements.tabMixer.addEventListener("click", () => switchTab("mixer"));
+    elements.tabQuiz.addEventListener("click", () => switchTab("quiz"));
   }
 
   function switchTab(tab) {
@@ -547,6 +605,259 @@
   }
 
   // ========================================
+  // 퀴즈
+  // ========================================
+  function initQuiz() {
+    // 난이도 선택 버튼
+    document.querySelectorAll(".quiz-level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startQuiz(btn.dataset.level);
+      });
+    });
+
+    // 뒤로가기 버튼
+    elements.quizBackBtn.addEventListener("click", showQuizLevelSelect);
+
+    // 힌트 토글
+    elements.quizHintBtn.addEventListener("click", () => {
+      elements.quizHintBtn.style.display = "none";
+      elements.quizHint.classList.add("visible");
+    });
+
+    elements.quizHint.addEventListener("click", () => {
+      elements.quizHint.classList.remove("visible");
+      elements.quizHintBtn.style.display = "";
+    });
+
+    // 퀴즈 슬라이더 초기화
+    Object.keys(elements.quizSliders).forEach((color) => {
+      const slider = elements.quizSliders[color];
+      const valueDisplay = elements.quizValues[color];
+      const thumbValue = elements.quizThumbValues[color];
+      const rgb = ColorMixer.getBaseRgb(color);
+
+      updateThumbPosition(slider, thumbValue, 0);
+
+      slider.addEventListener("input", () => {
+        const value = parseInt(slider.value);
+        quizSliderValues[color] = value;
+
+        updateThumbPosition(slider, thumbValue, value);
+        valueDisplay.innerHTML = generateDotsHtml(
+          value,
+          rgb.hex,
+          color === "white",
+        );
+
+        updateQuizMixResult();
+      });
+    });
+
+    // 퀴즈 슬라이더 색상 도트 설정
+    document.querySelectorAll("#panel-quiz .color-dot").forEach((dot) => {
+      const colorName = dot.classList[1];
+      if (colorName) {
+        const rgb = ColorMixer.getBaseRgb(colorName);
+        dot.style.backgroundColor = rgb.hex;
+      }
+    });
+
+    // 초기화 버튼
+    elements.quizResetBtn.addEventListener("click", resetQuizSliders);
+
+    // 제출 버튼
+    elements.quizSubmitBtn.addEventListener("click", submitQuizAnswer);
+
+    // 다시 풀기 버튼
+    elements.quizRetryBtn.addEventListener("click", retryQuiz);
+
+    // 다음 문제 버튼
+    elements.quizNextBtn.addEventListener("click", nextQuizQuestion);
+  }
+
+  function showQuizLevelSelect() {
+    elements.quizLevelButtons.style.display = "flex";
+    elements.quizSubtitle.style.display = "block";
+    elements.quizGame.style.display = "none";
+    elements.quizResultOverlay.classList.remove("active");
+  }
+
+  function startQuiz(level) {
+    quizLevel = level;
+    quizQuestions = shuffleArray(RecipeManager.getQuizQuestions(level));
+    currentQuizIndex = 0;
+
+    elements.quizLevelButtons.style.display = "none";
+    elements.quizSubtitle.style.display = "none";
+    elements.quizGame.style.display = "block";
+
+    showQuizQuestion();
+  }
+
+  function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function showQuizQuestion() {
+    const question = quizQuestions[currentQuizIndex];
+
+    // 진행 상황 업데이트
+    elements.quizProgress.textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
+
+    // 목표 색상 표시
+    elements.quizTargetChip.style.backgroundColor = question.targetHex;
+    elements.quizTargetName.textContent = question.targetColorName;
+    elements.quizHint.textContent = `💡 ${question.hint}`;
+
+    // 힌트 닫힌 상태로 리셋
+    elements.quizHint.classList.remove("visible");
+    elements.quizHintBtn.style.display = "";
+
+    // 슬라이더 초기화
+    resetQuizSliders();
+  }
+
+  function resetQuizSliders() {
+    Object.keys(elements.quizSliders).forEach((color) => {
+      const slider = elements.quizSliders[color];
+      const thumbValue = elements.quizThumbValues[color];
+
+      slider.value = 0;
+      elements.quizValues[color].innerHTML = "";
+      quizSliderValues[color] = 0;
+
+      thumbValue.style.left = "calc(0% + 14px)";
+      thumbValue.textContent = 0;
+    });
+
+    // 클레이 볼 초기화
+    elements.quizClayBall.style.width = "0";
+    elements.quizClayBall.style.height = "0";
+    elements.quizClayBall.style.backgroundColor = "#CCCCCC";
+    elements.quizResultHint.style.display = "block";
+    elements.quizResultHint.textContent = "슬라이더를 움직여보세요!";
+
+    // 제출 버튼 비활성화
+    elements.quizSubmitBtn.disabled = true;
+  }
+
+  function updateQuizMixResult() {
+    const totalValue = Object.values(quizSliderValues).reduce(
+      (a, b) => a + b,
+      0,
+    );
+
+    if (totalValue === 0) {
+      elements.quizClayBall.style.width = "0";
+      elements.quizClayBall.style.height = "0";
+      elements.quizClayBall.style.backgroundColor = "#CCCCCC";
+      elements.quizResultHint.style.display = "block";
+      elements.quizResultHint.textContent = "슬라이더를 움직여보세요!";
+      elements.quizSubmitBtn.disabled = true;
+      return;
+    }
+
+    elements.quizResultHint.style.display = "none";
+    elements.quizSubmitBtn.disabled = false;
+
+    const result = ColorMixer.mix(quizSliderValues);
+    const size =
+      CLAY_MAX_SIZE * Math.pow(totalValue / MAX_SLIDER_TOTAL, 1 / 3);
+
+    // 클레이 애니메이션
+    elements.quizClayBall.classList.add("mixing");
+    setTimeout(() => {
+      elements.quizClayBall.classList.remove("mixing");
+    }, 400);
+
+    elements.quizClayBall.style.backgroundColor = result.rgb;
+    elements.quizClayBall.style.width = `${size}px`;
+    elements.quizClayBall.style.height = `${size}px`;
+  }
+
+  function submitQuizAnswer() {
+    const question = quizQuestions[currentQuizIndex];
+    const studentResult = ColorMixer.mix(quizSliderValues);
+    const studentHex = studentResult.rgb;
+    const targetHex = question.targetHex;
+
+    // 유사도 기반 점수 계산 (소수점 버림)
+    const rgb1 = ColorMixer.hexToRgb(studentHex);
+    const rgb2 = ColorMixer.hexToRgb(targetHex);
+
+    let score = 0;
+    if (rgb1 && rgb2) {
+      const distance = Math.sqrt(
+        Math.pow(rgb1.r - rgb2.r, 2) +
+          Math.pow(rgb1.g - rgb2.g, 2) +
+          Math.pow(rgb1.b - rgb2.b, 2),
+      );
+      score = Math.floor(Math.max(0, 100 - (distance / 441) * 100));
+    }
+
+    showQuizResult(score, targetHex, studentHex);
+  }
+
+  function showQuizResult(score, targetHex, studentHex) {
+    // 점수 표시
+    let scoreEmoji = "";
+    if (score >= 95) scoreEmoji = "🎉";
+    else if (score >= 80) scoreEmoji = "👏";
+    else if (score >= 60) scoreEmoji = "💪";
+    else scoreEmoji = "🤔";
+
+    elements.quizScore.textContent = `${scoreEmoji} ${score}점!`;
+
+    // 색상 비교 표시
+    elements.quizResultTarget.style.backgroundColor = targetHex;
+    elements.quizResultMine.style.backgroundColor = studentHex;
+
+    // 피드백 메시지
+    let feedback = "";
+    if (score >= 95) {
+      feedback = "완벽해요! 정말 똑같은 색을 만들었어요!";
+    } else if (score >= 80) {
+      feedback = "거의 다 왔어요! 아주 조금만 더 조절해볼까요?";
+    } else if (score >= 60) {
+      feedback = "꽤 비슷해요! 힌트를 보고 다시 도전해보세요.";
+    } else {
+      feedback = "색깔이 많이 달라요. 힌트를 잘 읽어보세요!";
+    }
+    elements.quizFeedback.textContent = feedback;
+
+    // 마지막 문제 여부에 따라 버튼 텍스트 변경
+    const isLastQuestion = currentQuizIndex >= quizQuestions.length - 1;
+    elements.quizNextBtn.textContent = isLastQuestion
+      ? "🏠 난이도 선택"
+      : "다음 문제 ➡️";
+
+    // 오버레이 표시
+    elements.quizResultOverlay.classList.add("active");
+  }
+
+  function retryQuiz() {
+    elements.quizResultOverlay.classList.remove("active");
+    resetQuizSliders();
+  }
+
+  function nextQuizQuestion() {
+    elements.quizResultOverlay.classList.remove("active");
+
+    if (currentQuizIndex >= quizQuestions.length - 1) {
+      // 마지막 문제 - 난이도 선택으로 돌아감
+      showQuizLevelSelect();
+    } else {
+      currentQuizIndex++;
+      showQuizQuestion();
+    }
+  }
+
+  // ========================================
   // 초기화
   // ========================================
   async function init() {
@@ -563,6 +874,7 @@
     renderCategoryFilters();
     renderColorGrid();
     initMixer();
+    initQuiz();
 
     // 기본으로 첫 번째 레시피 선택
     const allRecipes = RecipeManager.getAllRecipes();

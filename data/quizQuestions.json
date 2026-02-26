@@ -1,0 +1,136 @@
+{
+  "categories": {
+    "level1": { "name": "초급", "icon": "🔰", "description": "2가지 색으로 만들기" },
+    "level2": { "name": "고급", "icon": "🎓", "description": "3가지 색으로 만들기" }
+  },
+  "questions": [
+    {
+      "id": "quiz-orange",
+      "level": "level1",
+      "targetColorName": "주황색",
+      "targetHex": "#FA7800",
+      "hint": "빨강과 노랑을 섞어보세요!",
+      "answerRecipe": { "red": 4, "yellow": 6 }
+    },
+    {
+      "id": "quiz-green",
+      "level": "level1",
+      "targetColorName": "초록색",
+      "targetHex": "#98C15B",
+      "hint": "노랑과 파랑의 조합이에요!",
+      "answerRecipe": { "yellow": 7, "blue": 3 }
+    },
+    {
+      "id": "quiz-purple",
+      "level": "level1",
+      "targetColorName": "보라색",
+      "targetHex": "#7D3C74",
+      "hint": "빨강과 파랑을 반반 섞어요!",
+      "answerRecipe": { "red": 5, "blue": 5 }
+    },
+    {
+      "id": "quiz-pink",
+      "level": "level1",
+      "targetColorName": "분홍색",
+      "targetHex": "#FDC3BD",
+      "hint": "흰색에 빨강을 조금 섞어요!",
+      "answerRecipe": { "white": 7, "red": 3 }
+    },
+    {
+      "id": "quiz-sky",
+      "level": "level1",
+      "targetColorName": "하늘색",
+      "targetHex": "#BDDAF5",
+      "hint": "흰색에 파랑을 조금 섞어요!",
+      "answerRecipe": { "white": 8, "blue": 2 }
+    },
+    {
+      "id": "quiz-lightgreen",
+      "level": "level1",
+      "targetColorName": "연두색",
+      "targetHex": "#B5D455",
+      "hint": "노랑을 많이 넣고 파랑을 조금!",
+      "answerRecipe": { "yellow": 8, "blue": 2 }
+    },
+    {
+      "id": "quiz-navy",
+      "level": "level1",
+      "targetColorName": "남색",
+      "targetHex": "#1A2D5C",
+      "hint": "파랑에 검정을 섞으면 깊은 색이!",
+      "answerRecipe": { "blue": 7, "black": 3 }
+    },
+    {
+      "id": "quiz-magenta",
+      "level": "level1",
+      "targetColorName": "자주색",
+      "targetHex": "#C0305A",
+      "hint": "빨강에 파랑을 조금 섞어요!",
+      "answerRecipe": { "red": 7, "blue": 3 }
+    },
+    {
+      "id": "quiz-mint",
+      "level": "level2",
+      "targetColorName": "민트색",
+      "targetHex": "#A8D8B0",
+      "hint": "파랑과 노랑에 흰색을 듬뿍!",
+      "answerRecipe": { "white": 6, "blue": 2, "yellow": 3 }
+    },
+    {
+      "id": "quiz-coral",
+      "level": "level2",
+      "targetColorName": "코랄색",
+      "targetHex": "#E88070",
+      "hint": "빨강에 흰색과 노랑을 더해요!",
+      "answerRecipe": { "white": 4, "red": 5, "yellow": 1 }
+    },
+    {
+      "id": "quiz-lavender",
+      "level": "level2",
+      "targetColorName": "라벤더색",
+      "targetHex": "#C4B0D8",
+      "hint": "흰색에 파랑과 빨강을 조금씩!",
+      "answerRecipe": { "white": 7, "blue": 2, "red": 1 }
+    },
+    {
+      "id": "quiz-brown",
+      "level": "level2",
+      "targetColorName": "갈색",
+      "targetHex": "#9A7830",
+      "hint": "노랑과 빨강에 검정을 살짝!",
+      "answerRecipe": { "red": 3, "yellow": 6, "black": 1 }
+    },
+    {
+      "id": "quiz-grass",
+      "level": "level2",
+      "targetColorName": "풀색",
+      "targetHex": "#6A8C40",
+      "hint": "초록을 만들고 검정을 살짝!",
+      "answerRecipe": { "yellow": 6, "blue": 3, "black": 1 }
+    },
+    {
+      "id": "quiz-peach",
+      "level": "level2",
+      "targetColorName": "복숭아색",
+      "targetHex": "#F5E0C8",
+      "hint": "흰색에 노랑과 빨강을 콩알만큼!",
+      "answerRecipe": { "white": 8, "yellow": 1, "red": 1 }
+    },
+    {
+      "id": "quiz-wine",
+      "level": "level2",
+      "targetColorName": "와인색",
+      "targetHex": "#7A1830",
+      "hint": "빨강에 파랑과 검정을 섞어요!",
+      "answerRecipe": { "red": 6, "blue": 2, "black": 2 }
+    },
+    {
+      "id": "quiz-gold",
+      "level": "level2",
+      "targetColorName": "황금색",
+      "targetHex": "#C89020",
+      "hint": "노랑에 빨강과 검정을 더하면!",
+      "answerRecipe": { "yellow": 7, "red": 2, "black": 1 }
+    }
+  ]
+}

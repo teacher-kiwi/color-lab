@@ -9,6 +9,8 @@ const RecipeManager = {
   categories: {},
   baseColors: {},
   customRecipes: [],
+  quizQuestions: [],
+  quizCategories: {},
 
   // localStorage 키
   STORAGE_KEY: "colorLab_customRecipes",
@@ -21,16 +23,18 @@ const RecipeManager = {
   async init() {
     try {
       // JSON 파일에서 기본 데이터 로드 (병렬 로드)
-      const [recipesResponse, baseColorsResponse, configResponse] =
+      const [recipesResponse, baseColorsResponse, configResponse, quizResponse] =
         await Promise.all([
           fetch("data/recipes.json"),
           fetch("data/baseColors.json"),
           fetch("data/mixingConfig.json"),
+          fetch("data/quizQuestions.json"),
         ]);
 
       const recipesData = await recipesResponse.json();
       const baseColorsData = await baseColorsResponse.json();
       const configData = await configResponse.json();
+      const quizData = await quizResponse.json();
 
       this.recipes = recipesData.recipes;
       this.categories = recipesData.categories;
@@ -38,6 +42,15 @@ const RecipeManager = {
 
       // ColorMixer 초기화 (설정 데이터 전달)
       ColorMixer.init(this.baseColors, configData);
+
+      // 퀴즈 데이터 로드 및 targetHex 재계산
+      this.quizCategories = quizData.categories;
+      this.quizQuestions = quizData.questions.map((q) => {
+        if (q.answerRecipe) {
+          q.targetHex = ColorMixer.mix(q.answerRecipe).rgb;
+        }
+        return q;
+      });
 
       // localStorage에서 사용자 레시피 로드
       this.loadCustomRecipes();
@@ -120,6 +133,19 @@ const RecipeManager = {
   // 카테고리 정보 가져오기
   getCategories() {
     return this.categories;
+  },
+
+  // 퀴즈 문제 가져오기
+  getQuizQuestions(level) {
+    if (level) {
+      return this.quizQuestions.filter((q) => q.level === level);
+    }
+    return this.quizQuestions;
+  },
+
+  // 퀴즈 카테고리 가져오기
+  getQuizCategories() {
+    return this.quizCategories;
   },
 
   // 기본 색상 정보 가져오기 (CMYK에서 동적 계산)
